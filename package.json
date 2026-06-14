@@ -1,0 +1,29 @@
+{
+  "name": "qa-coverage-agent",
+  "version": "0.1.0",
+  "description": "AI Agent for QA test coverage analysis across code, Jira, and Confluence",
+  "type": "module",
+  "scripts": {
+    "ingest:jira": "node src/ingestion/ingest-jira.js",
+    "ingest:confluence": "node src/ingestion/ingest-confluence.js",
+    "ingest:code": "node src/ingestion/ingest-coverage.js",
+    "ingest:testmu": "node src/ingestion/ingest-testmu.js",
+    "list:projects": "node scripts/test-testmu.js",
+    "ingest:all": "npm run ingest:jira && npm run ingest:confluence && npm run ingest:code && npm run ingest:testmu",
+    "graph:build": "node src/graph/build-traceability.js",
+    "agent:start": "node src/agent/agent.js",
+    "report:generate": "node src/reporting/gap-report.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.30.0",
+    "@google/generative-ai": "^0.24.1",
+    "axios": "^1.7.0",
+    "chromadb": "^1.9.0",
+    "commander": "^12.1.0",
+    "dotenv": "^16.4.0",
+    "readline": "^1.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0"
+  }
+}
